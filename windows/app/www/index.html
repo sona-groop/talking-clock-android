@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talking Clock</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; media-src 'self' file:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="status" role="status" aria-live="polite" class="status"></p>
+
+<section id="ring" hidden aria-labelledby="ring-h">
+  <h1 id="ring-h">Ringing</h1>
+  <p id="ring-text"></p>
+  <button id="ring-stop">Stop (S)</button>
+  <button id="ring-snooze">Snooze 10 minutes (Z)</button>
+</section>
+
+<main id="main">
+  <h1>Talking Clock</h1>
+  <p id="now"></p>
+
+  <h2>Clock settings</h2>
+  <div class="grid">
+    <label for="every">Chime every</label>
+    <select id="every"><option value="0">Off (no chimes)</option><option value="60">Hour</option><option value="30">Half hour</option><option value="15">Quarter hour</option></select>
+    <label for="style">How it chimes</label>
+    <select id="style"><option value="time">Say the time</option><option value="chime">Chime</option><option value="both">Chime, then say the time</option></select>
+    <label for="pack">Sound pack</label>
+    <select id="pack"></select>
+    <label for="chime">Chime sound</label>
+    <select id="chime"></select>
+    <label for="alarm">Alarm sound</label>
+    <select id="alarm"></select>
+    <label for="hours">Time said in</label>
+    <select id="hours"><option value="12">12-hour time</option><option value="24">24-hour time</option></select>
+    <label for="quiet">Quiet hours (no chimes)</label>
+    <select id="quiet"><option value="off">Off</option><option value="22-7">10 PM to 7 AM</option><option value="23-7">11 PM to 7 AM</option><option value="21-8">9 PM to 8 AM</option><option value="0-6">Midnight to 6 AM</option></select>
+  </div>
+  <p><label><input type="checkbox" id="login"> Start Talking Clock with Windows (it waits by the clock on the taskbar)</label></p>
+  <button id="try-chime">Play a chime now</button>
+  <button id="try-alarm">Play the alarm sound for 5 seconds</button>
+
+  <h2>Alarms and timers</h2>
+  <p id="none">No alarms or timers yet.</p>
+  <ul id="alarms" aria-label="Alarms and timers"></ul>
+
+  <h2>Add an alarm</h2>
+  <div class="grid">
+    <label for="a-name">Name (optional)</label>
+    <input id="a-name" type="text" placeholder="Wake up">
+    <label for="a-time">Time, like 7:30 am, 19:30 or 730</label>
+    <input id="a-time" type="text">
+    <label for="a-repeat">Repeat</label>
+    <select id="a-repeat">
+      <option value="once">Once</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option>
+      <option value="0">Every Sunday</option><option value="1">Every Monday</option><option value="2">Every Tuesday</option><option value="3">Every Wednesday</option>
+      <option value="4">Every Thursday</option><option value="5">Every Friday</option><option value="6">Every Saturday</option>
+    </select>
+  </div>
+  <button id="add-alarm">Add the alarm</button>
+
+  <h2>Start a timer</h2>
+  <div class="grid">
+    <label for="t-min">Minutes, like 20 or 1.5</label>
+    <input id="t-min" type="text" inputmode="decimal">
+    <label for="t-name">Name (optional)</label>
+    <input id="t-name" type="text" placeholder="Tea">
+  </div>
+  <button id="add-timer">Start the timer</button>
+
+  <h2>Say the time</h2>
+  <button id="say">Say the time</button>
+  <p>Control+Alt+K says the time from anywhere, also when this window is hidden. Escape hides the window; Talking Clock
+  keeps running by the clock on the taskbar. To quit, choose File, Exit Talking Clock, or right-click its icon there.</p>
+</main>
+<script src="clock.js"></script>
+</body>
+</html>
